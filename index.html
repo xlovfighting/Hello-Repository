@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>El séptimo plano</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #100707;
+}
+
+body {
+  font-family: Georgia, serif;
+}
+
+.cinema {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 400px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 48%,
+      #755039 0%,
+      #39221a 42%,
+      #100707 100%
+    );
+}
+
+/* ESCENARIO */
+
+.light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255,195,120,.32),
+    transparent 68%
+  );
+  opacity: 0;
+  animation: lightUp 2s 2.8s forwards;
+}
+
+/* IDENTIDAD DE LA REVISTA */
+
+.content {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #f3e2cf;
+  padding: 25px;
+  opacity: 0;
+  animation: textAppear 1.4s 3.3s forwards;
+}
+
+.overline {
+  color: #d3a66e;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 7px;
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-size: clamp(30px, 6vw, 66px);
+  letter-spacing: 4px;
+  font-weight: normal;
+  text-shadow: 0 3px 20px #0008;
+}
+
+.subtitle {
+  margin-top: 20px;
+  color: #e0c8b1;
+  font-size: clamp(13px, 2vw, 18px);
+  font-style: italic;
+}
+
+.gold-line {
+  height: 1px;
+  width: 75px;
+  background: #c69b62;
+  margin: 28px auto;
+}
+
+/* TELÓN */
+
+.curtain {
+  position: absolute;
+  z-index: 3;
+  top: -2%;
+  bottom: -2%;
+  width: 52%;
+  overflow: hidden;
+  background: #590711;
+}
+
+.curtain.left {
+  left: 0;
+  animation:
+    openLeft 3.2s 1s cubic-bezier(.76,0,.18,1) forwards;
+}
+
+.curtain.right {
+  right: 0;
+  animation:
+    openRight 3.2s 1s cubic-bezier(.76,0,.18,1) forwards;
+}
+
+/* TERCIOPELO */
+
+.fabric {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #210207 0%,
+    #78101b 12%,
+    #a82d38 24%,
+    #50050d 37%,
+    #921b28 50%,
+    #35030a 64%,
+    #790d19 80%,
+    #240207 100%
+  );
+}
+
+/* PLIEGUES */
+
+.folds {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(0,0,0,.42) 0px,
+    rgba(0,0,0,.04) 10px,
+    rgba(255,190,190,.18) 19px,
+    transparent 31px,
+    rgba(0,0,0,.4) 45px,
+    transparent 57px
+  );
+  filter: blur(2px);
+}
+
+/* BORDES */
+
+.curtain::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  background: linear-gradient(
+    90deg,
+    #210207,
+    #bd4149,
+    #35030a
+  );
+}
+
+.left::after {
+  right: 0;
+}
+
+.right::after {
+  left: 0;
+}
+
+/* CENEFA SUPERIOR */
+
+.valance {
+  position: absolute;
+  z-index: 5;
+  top: -2px;
+  left: -2%;
+  width: 104%;
+  height: 48px;
+  border-radius: 0 0 50% 50%;
+  background: linear-gradient(
+    #a3333c,
+    #650c17 55%,
+    #290308
+  );
+  box-shadow: 0 8px 20px #0009;
+}
+
+/* ANIMACIONES */
+
+@keyframes openLeft {
+  to {
+    transform: translateX(-105%);
+  }
+}
+
+@keyframes openRight {
+  to {
+    transform: translateX(105%);
+  }
+}
+
+@keyframes textAppear {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lightUp {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ADAPTACIÓN A MÓVILES */
+
+@media (max-width: 600px) {
+  h1 {
+    letter-spacing: 1px;
+  }
+
+  .overline {
+    letter-spacing: 4px;
+  }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain {
+    animation: none;
+    display: none;
+  }
+
+  .content,
+  .light {
+    animation: none;
+    opacity: 1;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="cinema">
+
+  <div class="light"></div>
+
+  <main class="content">
+    <span class="overline">BIENVENIDO A</span>
+
+    <h1>EL SÉPTIMO PLANO</h1>
+
+    <p class="subtitle">
+      El cine, desde otra perspectiva.
+    </p>
+
+    <div class="gold-line"></div>
+  </main>
+
+  <div class="curtain left">
+    <div class="fabric"></div>
+    <div class="folds"></div>
+  </div>
+
+  <div class="curtain right">
+    <div class="fabric"></div>
+    <div class="folds"></div>
+  </div>
+
+  <div class="valance"></div>
+
+</div>
+
+<script>
+window.addEventListener("load", function() {
+
+  setTimeout(function() {
+
+    window.location.replace(
+      "https://sites.google.com/ieshienipa.es/el-sptimo-plano/inicio"
+    );
+
+  }, 6500);
+
+});
+</script>
+
+</body>
+</html>
